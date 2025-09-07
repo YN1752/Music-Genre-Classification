@@ -1,0 +1,31 @@
+import torch.nn as nn
+
+class MusicGenreNN(nn.Module):
+
+    def __init__(self, input_dim):
+
+        super(MusicGenreNN, self).__init__()
+        
+        self.fc = nn.Sequential(
+            nn.Linear(input_dim, 1024),
+            nn.BatchNorm1d(1024),
+            nn.ReLU(),
+            nn.Dropout(0.3), 
+            nn.Linear(1024, 512),
+            nn.BatchNorm1d(512),
+            nn.ReLU(),
+            nn.Dropout(0.3), 
+            nn.Linear(512, 128),
+            nn.BatchNorm1d(128),
+            nn.ReLU(),
+            nn.Dropout(0.3),
+            nn.Linear(128, 64),
+            nn.BatchNorm1d(64),
+            nn.ReLU(),
+            nn.Dropout(0.3),
+            nn.Linear(64, 10),
+            nn.LogSoftmax(dim=1)
+        )
+
+    def forward(self,x):
+        return self.fc(x)
